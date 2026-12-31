@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Crazer Mods · Карта модов Minecraft</title>
+  <meta name="theme-color" content="#05091a">
+  <meta name="description" content="Интерактивная карта модов, портов и доработок Crazer для Minecraft. Проекты GTNH, GregTech Odyssey и NeoForge.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preload" href="assets/sky.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="mods.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="mapIcon" viewBox="0 0 24 24"><path d="m2 5 6-3 8 3 6-3v17l-6 3-8-3-6 3zM8 2v17m8-14v17"/></symbol>
+    <symbol id="listIcon" viewBox="0 0 24 24"><path d="M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1" stroke-width="2.4"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .5C5.51.5.25 5.76.25 12.25c0 5.18 3.36 9.57 8.03 11.12.59.11.8-.25.8-.56v-2.19c-3.27.71-3.96-1.39-3.96-1.39-.53-1.35-1.3-1.71-1.3-1.71-1.07-.73.08-.72.08-.72 1.18.08 1.8 1.21 1.8 1.21 1.05 1.8 2.75 1.28 3.42.98.11-.76.41-1.28.75-1.57-2.61-.3-5.36-1.31-5.36-5.81 0-1.29.46-2.34 1.21-3.16-.12-.3-.52-1.49.12-3.11 0 0 .99-.32 3.23 1.2a11.2 11.2 0 0 1 5.88 0c2.24-1.52 3.23-1.2 3.23-1.2.64 1.62.24 2.81.12 3.11.75.82 1.21 1.87 1.21 3.16 0 4.51-2.75 5.51-5.37 5.8.42.37.8 1.08.8 2.19v3.21c0 .31.21.68.81.56a11.75 11.75 0 0 0-3.75-22.87Z"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="focus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.6"/><circle cx="12" cy="12" r="2"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></symbol>
+    <symbol id="exit" viewBox="0 0 24 24"><path d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="drag" viewBox="0 0 24 24"><path d="M8 11V5a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-5a1.5 1.5 0 0 1 3 0v6-3a1.5 1.5 0 0 1 3 0v7c0 4-2 7-7 7H12c-3 0-4.5-2-6-4l-3-5c-1-2 1-3 2.5-2L8 14z"/></symbol>
+    <symbol id="mouse" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4" stroke-width="2.4"/></symbol>
+    <symbol id="click" viewBox="0 0 24 24"><path d="m5 4 15 7-6 2 5 6-2 2-6-6-2 6z"/></symbol>
+    <symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zm0 20V12l9-5M3 7l9 5"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  </svg>
+  <header>
+    <button class="brand" id="home" aria-label="Crazer Mods"><img src="assets/mark.svg" alt="" width="40" height="42"><span>CRAZER<span>MODS</span></span></button>
+    <nav>
+      <button id="toMap" aria-pressed="true"><svg><use href="#mapIcon"/></svg><span data-text="map"></span></button>
+      <button id="toList" aria-pressed="false"><svg><use href="#listIcon"/></svg><span data-text="list"></span></button>
+    </nav>
+    <div class="links">
+      <a class="profile" href="https://github.com/Crazerium" target="_blank" rel="noopener noreferrer" aria-label="Crazerium · GitHub"><svg><use href="#github"/></svg><span>GitHub</span></a>
+      <div class="langs">
+        <button lang="ru" aria-label="Русский" data-lang="ru">RU</button>
+        <button lang="en" aria-label="English" data-lang="en">EN</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <h1 class="sr" data-text="title"></h1>
+    <section id="map">
+      <div class="sky" aria-hidden="true"></div>
+      <div id="field" tabindex="0">
+        <div id="world">
+          <svg id="paths" aria-hidden="true"></svg>
+          <div id="islands"></div>
+        </div>
+      </div>
+      <div id="tip" hidden aria-hidden="true"></div>
+      <footer>
+        <div class="hints">
+          <span><svg><use href="#drag"/></svg><span data-text="move"></span></span>
+          <span><svg><use href="#mouse"/></svg><span data-text="zoom"></span></span>
+          <span><svg><use href="#click"/></svg><span data-text="open"></span></span>
+        </div>
+        <div class="controls">
+          <div class="scale">
+            <button id="zoomOut" data-label="out"><svg><use href="#minus"/></svg></button>
+            <button id="percent" data-label="actual">100%</button>
+            <button id="zoomIn" data-label="in"><svg><use href="#plus"/></svg></button>
+          </div>
+          <button id="center" data-label="center"><svg><use href="#focus"/></svg></button>
+          <button id="full" data-label="full"><svg><use href="#expand"/></svg></button>
+        </div>
+      </footer>
+    </section>
+    <section id="list" hidden>
+      <div class="index-wrap">
+        <div class="index-head"><h2 data-text="catalog"></h2><div id="filters"></div></div>
+        <div id="rows"></div>
+      </div>
+    </section>
+  </main>
+  <dialog id="detail" aria-labelledby="project-title"></dialog>
+  <dialog id="viewer" aria-labelledby="shot-name"></dialog>
+  <noscript>Для интерактивной карты нужен JavaScript. <a href="https://github.com/Crazerium">GitHub · Crazerium</a></noscript>
+</body>
+</html>

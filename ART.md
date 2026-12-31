@@ -1,0 +1,21 @@
+# Оформление карты
+
+Для новой графики использован встроенный ImageGen. Карта использует фон `assets/sky.webp` и отдельные спрайты в `assets/islands/`. Из атласа взяты семь основных островов и остров с деревьями для интерактивных примеров. Логотип хранится в `assets/mark.svg`.
+
+## Атлас островов
+
+A SINGLE square transparent PNG sprite atlas for an interactive Minecraft modding world map, precisely a 3 by 3 invisible grid with NINE fully isolated floating voxel islands. No words, letters, numbers, no UI, no lines, no borders. Each individual sprite is entirely contained inside its own same-sized square with empty transparent gutters and empty transparent outer margins. Do NOT connect or overlap. Each centered, with FULL silhouette visible, including underside. Cohesive premium handcrafted isometric pixel art, looking slightly down, blocky cubic shapes, precise stepped edges, detailed colorful pixel clusters, tiny cut gemstones/stones, mossy overhangs, luminous pixel highlights, rich dark navy shadows and colorful rim light. Game art for adults with impressive detail and weight. Every island is generally wider than tall, thick fragmented hanging rocky layer below, several bright blue floating pebbles. Each has a distinct striking OVERSIZED simple focal object, strongly readable at 180 px wide.
+TOP LEFT: emerald grassy island with blocky trees and a huge upright rectangular obsidian portal filled with blazing swirling purple violet magic, purple particles and small waterfall.
+TOP MIDDLE: mechanical steel island with dark pipes, brass trim, a GIANT retro black computer monitor showing bright green glowing heartbeat line with green chart bars. Lime glow.
+TOP RIGHT: a massive industrial factory and blast furnace with blazing orange hot lava pouring down one side, dark chimney stacks, copper steam pipes, warm windows.
+MIDDLE LEFT: small icy snowy mountain island with snowy pine trees, a giant red and ivory compass needle in a huge upright round gold-edged dark teal compass, arctic blue crystals.
+CENTER: most important. Beautiful lush grassy paradise, huge floating OPEN enchanted golden quest book with radiant cream pages, red bookmark, golden sparkles, oak trees, lanterns, little stone stairs and thin bright turquoise waterfalls spilling off bottom. Warm light.
+MIDDLE RIGHT: mysterious dark black technology island entirely covered in glowing electric cyan futuristic square electronic circuitry patterns, a giant suspended bright cyan faceted energy cube with dark high-tech trims, opalescent blue crystals and antennae.
+BOTTOM LEFT: a rocky island of crafting machines, GIANT upright golden brass cogwheel mounted behind a large rich brown checkered crafting table, smaller interlocked gears, iron pipes, little gold anvil.
+BOTTOM MIDDLE: a purple amethyst crystal outcrop on an uninhabited rugged floating rock, simple.
+BOTTOM RIGHT: an uninhabited plain dark slate floating rocky outcrop with grass and 2 little evergreens, simple.
+Truly transparent background. No contact shadows on the background, no backdrop, no gridlines. Consistent even grid spacing. High resolution.
+
+## Фон
+
+Create a single very wide cinematic landscape 16:9 full bleed pixel art background plate for an interactive game world map. Just the quiet, dark attractive background. An infinite deep midnight navy night sky over a sea of layered stylized, stepped blocky pixel clouds at the far bottom and edges, tiny sparse stars and a few twinkly four-pointed distant pinpricks with a subdued celestial blue milky way mist. Nearly black deep midnight navy blue at the top 20 percent. Keep entire middle 80% very dark calm, spacious, low contrast with hints of soft cobalt, subtle blue and indigo purple nebulae near edges, dark enough for bright colorful foreground game objects added later. Beautiful hand-placed art-directed retro 16-bit fantasy night sky pixel art, crisp pixel clusters, restrained luminous rim lighting on some clouds, distant barely visible wisps, mysterious adventure mood. Lower left and lower right framing softly illuminated pixel cloud banks in navy, indigo and periwinkle, with open central sky reaching to bottom center, no ground. No buildings, no islands, no planets, no moon, no sun, no foreground subject, no mountains, no land, no rocks, no HUD, no labels, no lines, no text, no logo, no borders.
