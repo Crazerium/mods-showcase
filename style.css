@@ -173,12 +173,26 @@ dialog[open]{animation:appear .24s ease-out}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.glint{display:none}}
 .plate.small{padding:5px 9px 4px;gap:6px;letter-spacing:.2px}
 .plate.small:before{width:5px;height:5px}
+@media(max-width:660px) and (orientation:landscape){
+ .plate.small{padding:3px 6px;font-size:.98rem;letter-spacing:0}
+}
 @media(max-width:480px){.route{stroke-width:1.75;stroke-dasharray:1 7}}
 
 .demo-title{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.9rem;font-weight:500;color:var(--dim)}
 .demo-title button{width:34px;height:34px;background:transparent}
 .demo-title svg{width:16px;height:16px}
 .demo{position:relative;isolation:isolate;overflow:hidden;user-select:none;border:1px solid var(--border);border-radius:9px;background:#081227}
+.blueprint{background:radial-gradient(ellipse at 50% 45%,#262048,#080e21 84%);display:grid;justify-items:center;padding:0 0 15px}
+.blueprint-tools{width:100%;display:flex;align-items:center;gap:8px;padding:12px 15px;font-size:.94rem;background:#091226d9;border-bottom:1px solid var(--line)}
+.blueprint-tools>span{margin-right:auto;color:#d2daf3}
+.blueprint-tools output{min-width:20px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.blueprint-tools button{width:34px;height:34px;border:1px solid var(--border);border-radius:6px}
+#turnSpan{width:auto;padding:0 10px;margin-left:8px;gap:6px}
+#turnSpan svg{width:16px}
+.blueprint-tools button:hover:enabled{background:#272445;border-color:var(--accent)}
+#bridge{width:100%;height:auto;stroke:none;overflow:hidden;mask-image:linear-gradient(transparent,#000 8%,#000 91%,transparent)}
+#placeSpan{margin-top:8px;padding:7px 18px;min-height:38px}
+@media(max-width:420px){.blueprint-tools{font-size:.86rem;gap:4px;padding:9px}#turnSpan{margin-left:2px;padding:0 7px}}
 .demo-note{font-size:.94rem;color:#c8d4eb;min-height:3.1em}
 .demo-note b{color:var(--accent);margin-right:5px}
 .quest,.hud{height:clamp(235px,35vh,320px);background:#030618 url(assets/sky.webp) center/cover}

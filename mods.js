@@ -19,6 +19,23 @@ const projects = [
     demo: 'quest'
   },
   {
+    id: 'dimensium', name: 'Dimensium', color: '#dc96ff',
+    kind: pair('Форк Dimensium', 'Dimensium fork'),
+    versions: [['1.7.10', 'Forge', mine+'Dimensium']],
+    tagline: pair('Редактор мира с чертежами и свободной камерой для GTNH.', 'A world editor with blueprints and a free camera for GTNH.'),
+    intro: pair('Сохрани один пролёт как чертёж и собери из копий мост через реку. Crazer продолжает работу над редактором TheHighcruw, улучшая поддержку больших построек и блоков из модов.',
+      'Build one bridge span and repeat it across a river. Crazer’s fork of TheHighcruw’s Dimensium expands the tools for large builds and support for modded blocks.'),
+    features: [
+      pair('Выдели постройку и сохрани её как чертёж с миниатюрой и тегами.', 'Select a build and save it as a blueprint with a thumbnail and tags.'),
+      pair('Поверни копии, подбери размер и проверь расположение до установки блоков.', 'Rotate, scale and preview the copies before placing any blocks.'),
+      pair('Меняй рельеф кистями и раскрашивай поверхности по своей палитре.', 'Shape terrain with brushes and paint surfaces with your own palette.')
+    ],
+    note: pair('Альфа-версия. Открой редактор правым Shift в творческом режиме. Сначала попробуй его в тестовом мире и сделай резервную копию основного мира.',
+      'Alpha build. Press Right Shift in Creative mode to open the editor. Try it in a test world first and back up your main world before editing.'),
+    release: [pair('Сборка Dimensium', 'Dimensium build'),mine+'Dimensium/releases/tag/rolling'],
+    demo: 'blueprint'
+  },
+  {
     id: 'personal-space', name: 'Personal Space', color: '#ca93ff',
     kind: pair('Неофициальный порт', 'Unofficial port'),
     versions: [['1.20.1', 'Forge', mine + 'PersonalSpace-Unofficial/tree/forge-1.20.1-clean'],

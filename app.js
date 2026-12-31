@@ -90,22 +90,28 @@ for(let i=0;i<155;i++){
 // Coordinates describe the sprite centres in the space between the header and controls.
 // A separate portrait arrangement keeps all names readable before the first gesture.
 const landscape = {
-  'personal-space':[30,20,1.05],nightmare:[69.5,20,1.07],
-  lagfinder:[11.8,49,.97],waymark:[50,48,1.36],observable:[88,49,1],
-  infohud:[29.8,78,1],emi:[70.1,78,1.03]
+  'personal-space':[23.5,17.5,1.02],nightmare:[76.5,17.5,1.04],
+  lagfinder:[10.7,49,.96],waymark:[37.3,49,1.22],dimensium:[62.7,49,1.17],observable:[89.3,49,.97],
+  infohud:[23.5,80,.99],emi:[76.5,80,1.01]
 };
 const portrait = {
-  'personal-space':[24,13,.97],nightmare:[74,13,1],
-  lagfinder:[21.5,37,.9],waymark:[50,56,1.16],observable:[79,37,.9],
-  infohud:[23,81,.98],emi:[76,81,.98]
+  'personal-space':[27,11.5,.98],nightmare:[73,11.5,.98],
+  lagfinder:[21,36,.93],observable:[79,36,.93],
+  waymark:[28,60.5,1.07],dimensium:[72,60.5,1.05],
+  infohud:[22,85,.96],emi:[78,85,.96]
+};
+const shortLandscape = {
+  lagfinder:[11,21,.93],'personal-space':[34.5,21,.96],nightmare:[60.5,21,.97],observable:[87.5,21,.93],
+  infohud:[11,70,.93],waymark:[34.5,70,1.04],dimensium:[60.5,70,1.03],emi:[87.5,70,.94]
 };
 const routes = [
-  ['personal-space','nightmare',-.11],['personal-space','lagfinder',.12],
-  ['lagfinder','infohud',.13],['infohud','emi',.12],
-  ['emi','observable',.14],['observable','nightmare',.12],
-  ['waymark','personal-space',-.12],['waymark','nightmare',.12],
-  ['waymark','lagfinder',-.075],['waymark','observable',.075],
-  ['waymark','infohud',.05],['waymark','emi',-.05]
+  ['personal-space','nightmare',-.06],['personal-space','lagfinder',.1],
+  ['lagfinder','infohud',.11],['infohud','emi',.06],
+  ['emi','observable',.11],['observable','nightmare',.1],
+  ['waymark','personal-space',.1],['dimensium','nightmare',-.1],
+  ['waymark','lagfinder',-.08],['dimensium','observable',.08],
+  ['waymark','infohud',.04],['dimensium','emi',-.04],
+  ['waymark','dimensium',-.1]
 ];
 const nodes=new Map();
 let W=0,H=0,zoom=1,dx=0,dy=0,active=null,tipTimer,allowHover=false;
@@ -126,11 +132,13 @@ for(const [i,p] of projects.entries()){
 function layout(){
   if(view!=='map')return;
   W=field.clientWidth;H=field.clientHeight;
-  const mobile=W/H<.86, compact=H<500;
-  const coords=mobile?portrait:landscape;
-  const height=H-(compact?42:W<670?56:60);
-  const width=Math.min(W, height*(mobile?.92:2.48));
-  const unit=mobile?Math.min(width*.307,height*.198):Math.min(width*.155,height*.321);
+  const mobile=W/H<.91 || (W<530 && W<H*1.16);
+  const short=!mobile && H<388;
+  const coords=mobile?portrait:short?shortLandscape:landscape;
+  const height=H-(short?48:W<670?56:60);
+  const width=Math.min(W, height*(mobile?.92:short?3.2:2.48));
+  const unit=mobile?Math.min(width*.322,height*.184):
+    short?Math.min(width*.158,height*.364):Math.min(width*.156,height*.294);
   const labelSize=mobile?clamp(width*.044,16,24):clamp(unit*.135,17,30);
   world.style.setProperty('--label',labelSize+'px');
   const points={};
@@ -139,8 +147,7 @@ function layout(){
     let py=y*height/100;
     const w=unit*scale;
     const el=nodes.get(id);
-    if(mobile || W<800)el.querySelector('.plate').classList.add('small');
-    else el.querySelector('.plate').classList.remove('small');
+    el.querySelector('.plate').classList.toggle('small',mobile||W<800||short);
     const margin=el.querySelector('.plate').offsetWidth/2+7;
     px=clamp(px,margin,W-margin);
     py=clamp(py,w/2+8,height-w*.43-(mobile?18:12));
@@ -150,8 +157,9 @@ function layout(){
     el.style.setProperty('--w',w+'px');
   }
   $('paths').innerHTML=routes.map(([from,to,bend],i)=>{
+    if(short && from==='infohud' && to==='emi')return '';
     const [x,y]=points[from],[a,b]=points[to];
-    if(mobile && from==='waymark' && (to==='personal-space'||to==='nightmare'))bend*=-1;
+    if(mobile && ['personal-space','nightmare'].includes(to) && ['waymark','dimensium'].includes(from))bend*=1.6;
     const curve='M'+x+' '+y+' Q'+((x+a)/2-(b-y)*bend*2)+' '+((y+b)/2+(a-x)*bend*2)+' '+a+' '+b;
     return '<path class="route" d="'+curve+'"/>'+
       '<path class="glint" d="M0 -5L1.4 -1.4L5 0L1.4 1.4L0 5L-1.4 1.4L-5 0L-1.4 -1.4Z"><animateMotion path="'+curve+'" dur="'+(6.8+i%5*1.3)+'s" begin="-'+(i*2.3)+'s" repeatCount="indefinite"/></path>';
@@ -390,7 +398,76 @@ function renderDemo(type){
   stage.innerHTML='<div class="demo-title"><span>'+t('example')+'</span>'+square('restart','reset')+'</div>'+
     '<div class="demo '+type+'" id="demo"></div><p class="demo-note" id="legend" aria-live="polite"></p>';
   $('restart').onclick=()=>renderDemo(type);
-  ({quest:questDemo,bag:bagDemo,network:networkDemo,hud:hudDemo})[type]();
+  ({quest:questDemo,bag:bagDemo,network:networkDemo,hud:hudDemo,blueprint:blueprintDemo})[type]();
+}
+function blueprintDemo(){
+  const stage=$('demo');
+  const ru=lang==='ru';
+  let count=3,turn=0,placed=false;
+  stage.innerHTML='<div class="blueprint-tools"><span>'+(ru?'Пролёты':'Spans')+'</span>'+
+    square('lessSpan',pair('Убрать пролёт','Remove a span'),'minus')+
+    '<output id="spanCount"></output>'+square('moreSpan',pair('Добавить пролёт','Add a span'),'plus')+
+    '<button id="turnSpan">'+icon('reset')+'90°</button></div>'+
+    '<svg id="bridge" role="img" viewBox="0 0 460 262"></svg><button class="action primary" id="placeSpan"></button>';
+  label($('turnSpan'),pair('Повернуть на 90°','Rotate by 90°'));
+  function draw(){
+    $('spanCount').textContent=count;
+    $('lessSpan').disabled=placed||count===1;
+    $('moreSpan').disabled=placed||count===4;
+    $('turnSpan').disabled=placed;
+    $('placeSpan').textContent=placed?t(pair('Отменить установку','Undo placement')):t(pair('Поставить мост','Place bridge'));
+    $('legend').textContent=placed
+      ? t(pair('Мост установлен. Отмени установку, чтобы изменить чертёж.', 'Bridge placed. Undo placement to edit the blueprint.'))
+      : t(pair('Подбери длину моста и поверни чертёж. Фиолетовый контур показывает будущую постройку.', 'Choose the length and rotate the blueprint. The purple outline shows where the bridge will go.'));
+    $('bridge').setAttribute('aria-label',t(pair('Мост из блоков','Block bridge'))+' · '+count+' × 6 · '+turn*90+'°');
+
+    // Project a repeatable arch on a voxel grid. Only the exposed faces are drawn.
+    const blocks=new Map(), length=count*6;
+    function block(x,y,z,material){
+      for(let i=0;i<turn;i++) [x,z]=[-z,x];
+      blocks.set([x,y,z].join(),{x,y,z,material});
+    }
+    for(let i=0;i<=length;i++){
+      const x=i-length/2, d=Math.min(i%6,6-i%6);
+      for(let z=-2;z<=2;z++){
+        block(x,4,z,Math.abs(z)===2?'slate':(i%2?'pine':'oak'));
+        if(!d) for(let y=0;y<4;y++) block(x,y,z,y===0?'slate':'stone');
+        if(Math.abs(z)!==2)continue;
+        if(d===1)block(x,2,z,'stone');
+        if(d<=2)block(x,3,z,'stone');
+        block(x,5,z,d?'rail':'stone');
+        if(!d){block(x,6,z,'lamp');block(x,7,z,'cap')}
+      }
+    }
+    const palette={
+      stone:['#c3cfea','#7d90b4','#505f84'],slate:['#8798be','#495577','#303952'],
+      oak:['#fac082','#af6744','#81472c'],pine:['#dd985b','#965133','#703c2d'],
+      rail:['#f2ac60','#92592f','#75401e'],lamp:['#fff5b6','#ffcc5a','#ff9f36'],
+      cap:['#6282aa','#345476','#29374e']
+    };
+    const scale=Math.min(25,408/(length+6),228/((length+6)*.48+8));
+    const point=(x,y,z)=>[230+(x-z)*scale,131+((x+z)*.48+4-y)*scale];
+    let scene='<g fill="none" stroke="#505b98" stroke-width="0.7" opacity=".47">';
+    for(let i=-24;i<=24;i++){
+      scene+=' <path d="M'+point(i,0,-26)+'L'+point(i,0,26)+'M'+point(-26,0,i)+'L'+point(26,0,i)+'"/>';
+    }
+    scene+='</g><g stroke-linejoin="round" stroke="'+(placed?'#101c31':'#b694f7')+'" stroke-width=".7">';
+    for(const {x,y,z,material} of [...blocks.values()].sort((a,b)=>(a.x+a.z+a.y)-(b.x+b.z+b.y))){
+      const [top,right,left]=palette[material];
+      const v=(dx,dy,dz)=>point(x+dx-.5,y+dy,z+dz-.5).join(',');
+      const a=v(0,1,0),b=v(1,1,0),c=v(1,1,1),d=v(0,1,1);
+      const face=(fill,pts)=>'<polygon fill="'+fill+'" points="'+pts.join(' ')+'"/>';
+      if(!blocks.has([x,y+1,z].join()))scene+=face(top,[a,b,c,d]);
+      if(!blocks.has([x+1,y,z].join()))scene+=face(right,[b,c,v(1,0,1),v(1,0,0)]);
+      if(!blocks.has([x,y,z+1].join()))scene+=face(left,[d,c,v(1,0,1),v(0,0,1)]);
+    }
+    $('bridge').innerHTML=scene+'</g>';
+  }
+  $('lessSpan').onclick=()=>{count--;draw()};
+  $('moreSpan').onclick=()=>{count++;draw()};
+  $('turnSpan').onclick=()=>{turn=(turn+1)%4;draw()};
+  $('placeSpan').onclick=()=>{placed=!placed;draw()};
+  draw();
 }
 function questDemo(){
   const names=[pair('Лагерь','Camp'),pair('Плавильня','Smelter'),pair('Компас','Compass'),pair('Портал','Portal')];
