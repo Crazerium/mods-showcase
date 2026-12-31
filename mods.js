@@ -23,8 +23,8 @@ const projects = [
     kind: pair('Форк Dimensium', 'Dimensium fork'),
     versions: [['1.7.10', 'Forge', mine+'Dimensium']],
     tagline: pair('Редактор мира с чертежами и свободной камерой для GTNH.', 'A world editor with blueprints and a free camera for GTNH.'),
-    intro: pair('Сохрани один пролёт как чертёж и собери из копий мост через реку. Crazer продолжает работу над редактором TheHighcruw, улучшая поддержку больших построек и блоков из модов.',
-      'Build one bridge span and repeat it across a river. Crazer’s fork of TheHighcruw’s Dimensium expands the tools for large builds and support for modded blocks.'),
+    intro: pair('Сохрани один пролёт как чертёж и собери из его копий мост через реку. Я дорабатываю редактор от TheHighcruw, чтобы было проще работать с большими постройками и блоками из модов.',
+      'Save one bridge span as a blueprint and repeat it across a river. I’m adapting TheHighcruw’s editor to make it easier to work with large builds and modded blocks.'),
     features: [
       pair('Выдели постройку и сохрани её как чертёж с миниатюрой и тегами.', 'Select a build and save it as a blueprint with a thumbnail and tags.'),
       pair('Поверни копии, подбери размер и проверь расположение до установки блоков.', 'Rotate, scale and preview the copies before placing any blocks.'),
@@ -56,7 +56,7 @@ const projects = [
     kind: pair('Вклад в аддон', 'Addon contributions'),
     versions: [['1.7.10', 'Forge', mine + 'GregTechNightmare/tree/Crazer']],
     tagline: pair('Мультиблоки и переносное хранилище для GTNH.', 'Multiblocks and portable storage for GTNH.'),
-    intro: pair('Вклад Crazer в аддон EvgenWarGold для GregTech New Horizons. В мастерской появились две новые установки, а в инвентаре — сумка со сменными картами.', 'Crazer’s contributions to EvgenWarGold’s addon for GregTech New Horizons include two multiblocks and a bag with swappable storage cards.'),
+    intro: pair('В аддон EvgenWarGold для GregTech New Horizons я добавил два мультиблока и сумку со сменными картами памяти.', 'I added two multiblocks and a bag with swappable memory cards to EvgenWarGold’s addon for GregTech New Horizons.'),
     features: [
       pair('Large Bio Lab объединяет биологические процессы в мультиблоке.', 'Large Bio Lab brings biological processing to a multiblock.'),
       pair('Large Arcane Assembler автоматизирует магическую сборку.', 'Large Arcane Assembler automates arcane crafting.'),
@@ -71,7 +71,7 @@ const projects = [
     kind: pair('Доработки и порты', 'Contributions & ports'),
     versions: [['1.7.10','Forge',mine+'LagFinder/tree/Setup'],['1.20.1','Forge',mine+'LagFinder/tree/forge-1.20.1'],['1.21.1','NeoForge',mine+'LagFinder/tree/neoforge-1.21.1']],
     tagline: pair('От просадки TPS до конкретного вызова в коде.', 'Trace a TPS drop down to a specific call.'),
-    intro: pair('Профилировщик EvgenWarGold для поиска причин лагов. Crazer расширил диагностику в GTNH и перенёс инструменты на Forge 1.20.1 и NeoForge 1.21.1.', 'A profiler by EvgenWarGold for tracking down lag. Crazer expanded GTNH diagnostics and ported tools to Forge 1.20.1 and NeoForge 1.21.1.'),
+    intro: pair('LagFinder — профилировщик от EvgenWarGold. Я расширил диагностику в GTNH и перенёс инструменты на Forge 1.20.1 и NeoForge 1.21.1.', 'LagFinder is a profiler by EvgenWarGold. I expanded its diagnostics for GTNH and ported the tools to Forge 1.20.1 and NeoForge 1.21.1.'),
     features: [
       pair('Сопоставь пики на графике с нагрузкой от блоков, мобов и сетей AE2.', 'Match spikes on the graph to load from blocks, mobs and AE2 networks.'),
       pair('Изучи дерево вызовов и посмотри, какие объекты занимают память.', 'Inspect the call tree and see which objects occupy memory.'),
@@ -114,7 +114,7 @@ const projects = [
     kind: pair('Самостоятельный форк EMI', 'Independent EMI fork'),
     versions: [['1.20.1','Forge',mine+'Extended-EMI']],
     tagline: pair('Автокрафт и планирование производственных линий.', 'Autocrafting and production line planning.'),
-    intro: pair('Extended EMI — форк Crazer для GregTech Odyssey 0.5.6. Он связывает дерево рецептов, планировщик производства и терминалы AE2.', 'Extended EMI is Crazer’s fork of EMI for GregTech Odyssey 0.5.6. It connects the recipe tree, production planner and AE2 terminals.'),
+    intro: pair('В своём форке EMI для GregTech Odyssey 0.5.6 я связал дерево рецептов, планировщик производства и терминалы AE2.', 'In my fork of EMI for GregTech Odyssey 0.5.6, I connected the recipe tree and production planner to AE2 terminals.'),
     features: [
       pair('Построй цепочку рецептов и найди недостающие материалы.', 'Build a recipe chain and identify missing materials.'),
       pair('Подбери машины и катушки, затем посмотри граф производства.', 'Select machines and coils, then explore the production graph.'),
